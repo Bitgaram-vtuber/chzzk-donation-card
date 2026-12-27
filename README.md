@@ -1,4 +1,4 @@
-# chzzk-cheese-card
+# chzzk-donation-card
 
 치지직(CHZZK) 스타일의 **플랫 단색 후원 카드 UI**를 순수 HTML/CSS와 선명한 벡터 치즈 아이콘으로 정리한 **MIT 라이선스** 오픈소스 템플릿입니다.
 
