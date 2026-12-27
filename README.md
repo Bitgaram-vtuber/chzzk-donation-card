@@ -5,7 +5,7 @@
 복잡한 프레임워크나 빌드 도구 없이, 파일 몇 개만으로 **채팅 오버레이 · 방송 위젯 · 웹앱** 어디에든 가볍게 가져다 붙일 수 있어요!
 
 <p align="center">
-  <img src="./Donation%20card.png" alt="chzzk-donation-card 미리보기" width="360" />
+  <img src="./Donation%20card.png" alt="chzzk-donation-card 미리보기" width="560" />
 </p>
 
 ---
