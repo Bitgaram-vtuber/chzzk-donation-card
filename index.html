@@ -37,6 +37,18 @@
     transition: max-width 0.2s ease;
   }
   body.wide-view .wrap { max-width: 420px; }
+  body.both-view .wrap { max-width: 700px; }
+  body.both-view.wide-view .wrap { max-width: 880px; }
+  .compare-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 739px) {
+    .compare-row { grid-template-columns: 1fr; }
+    body.both-view .wrap { max-width: 323px; }
+    body.both-view.wide-view .wrap { max-width: 420px; }
+  }
 
   .top {
     display: flex;
@@ -321,19 +333,31 @@
 
     function setMode(mode, btn) {
       currentMode = mode;
+      document.body.classList.toggle('both-view', mode === 'both');
       document.querySelectorAll('.tab-btn').forEach(b => {
         b.classList.remove('is-active');
         b.setAttribute('aria-selected', 'false');
       });
       btn.classList.add('is-active');
       btn.setAttribute('aria-selected', 'true');
+
+      // Unwrap any previous compare rows cleanly
+      document.querySelectorAll('.compare-row').forEach(row => {
+        const normalCard = row.querySelector('.cz-dono:not(.cz-clone-streak)');
+        if (normalCard) row.replaceWith(normalCard);
+      });
       document.querySelectorAll('.cz-clone-streak').forEach(el => el.remove());
+
       document.querySelectorAll('.cz-dono').forEach(card => {
         if (mode === 'both') {
           card.classList.remove('is-streak');
           const clone = card.cloneNode(true);
           clone.classList.add('is-streak', 'cz-clone-streak');
-          card.insertAdjacentElement('afterend', clone);
+          const row = document.createElement('div');
+          row.className = 'compare-row';
+          card.parentNode.insertBefore(row, card);
+          row.appendChild(card);
+          row.appendChild(clone);
         } else {
           card.classList.toggle('is-streak', mode === 'streak');
         }
