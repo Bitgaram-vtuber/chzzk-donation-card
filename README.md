@@ -4,6 +4,10 @@
 
 복잡한 프레임워크나 빌드 도구 없이, 파일 몇 개만으로 **채팅 오버레이 · 방송 위젯 · 웹앱** 어디에든 가볍게 가져다 붙일 수 있어요!
 
+<p align="center">
+  <img src="./Donation%20card.png" alt="chzzk-donation-card 미리보기" width="360" />
+</p>
+
 ---
 
 ## 왜 만들었나요?
@@ -43,7 +47,8 @@
 ## 파일 구조
 
 ```text
-chzzk-cheese-card/
+chzzk-donation-card/
+├── Donation card.png   # 6단계 티어 미리보기 스크린샷
 ├── index.html          # 6단계 티어 전체 미리보기 (폭·배경 전환 포함)
 ├── donation-card.css   # 프로젝트에 바로 복붙해 쓰는 독립 스타일시트
 ├── assets/
