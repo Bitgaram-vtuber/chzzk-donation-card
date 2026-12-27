@@ -1,0 +1,106 @@
+/* chzzk-cheese-card — MIT License */
+/* Drop-in CSS for CHZZK-style flat donation cards */
+
+:root {
+  --cz-font-display: 'PaperlogyDisplay', 'Pretendard Variable', Pretendard, sans-serif;
+  --cz-font-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+
+  --cz-radius: 12px;
+  --cz-pad: 10px 12px 11px;
+  --cz-gap: 4px;
+  --cz-text: #ffffff;
+  --cz-pill-bg: rgba(0, 0, 0, 0.18);
+  --cz-tag-bg: rgba(0, 0, 0, 0.22);
+
+  /* Official-inspired flat tier palette */
+  --cz-tier-neutral: #838383;
+  --cz-tier-violet: #574fa8;
+  --cz-tier-teal: #2d7b8b;
+  --cz-tier-green: #23815a;
+  --cz-tier-camel: #d18e3c;
+  --cz-tier-brick: #c54952;
+}
+
+.cz-dono {
+  width: 100%;
+  background: var(--cz-bg, var(--cz-tier-violet));
+  border-radius: var(--cz-radius);
+  padding: var(--cz-pad);
+  display: flex;
+  flex-direction: column;
+  gap: var(--cz-gap);
+  border: none;
+  box-shadow: none;
+}
+
+.cz-dono-head {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.cz-dono-nick {
+  font-family: var(--cz-font-display);
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.18;
+  letter-spacing: -0.55px;
+  color: var(--cz-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cz-dono-tag {
+  font-family: var(--cz-font-body);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2.5px 6px;
+  border-radius: 999px;
+  background: var(--cz-tag-bg);
+  color: var(--cz-text);
+}
+
+.cz-dono-msg {
+  font-family: var(--cz-font-body);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 19.5px;
+  letter-spacing: -0.3px;
+  color: var(--cz-text);
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cz-dono-pill {
+  margin-top: 3px;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  padding: 4px 10px 4px 7px;
+  font-family: var(--cz-font-display);
+  font-size: 12.5px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--cz-text);
+  background: var(--cz-pill-bg);
+  font-variant-numeric: tabular-nums;
+}
+
+.cz-cheese-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Tier modifiers */
+.cz-tier-neutral { --cz-bg: var(--cz-tier-neutral); }
+.cz-tier-violet  { --cz-bg: var(--cz-tier-violet); }
+.cz-tier-teal    { --cz-bg: var(--cz-tier-teal); }
+.cz-tier-green   { --cz-bg: var(--cz-tier-green); }
+.cz-tier-camel   { --cz-bg: var(--cz-tier-camel); }
+.cz-tier-brick   { --cz-bg: var(--cz-tier-brick); }
