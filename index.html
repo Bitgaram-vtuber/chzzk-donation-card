@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>chzzk-cheese-card — Flat Donation Card Preview</title>
+<title>chzzk-donation-card — Flat Donation Card Preview</title>
 <link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="./donation-card.css" />
 <style>
@@ -52,6 +52,33 @@
     letter-spacing: -0.4px;
   }
   .controls { display: flex; gap: 6px; }
+  .tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 6px;
+    padding: 4px;
+    border-radius: 10px;
+    background: rgba(128, 128, 128, 0.14);
+  }
+  .tab-btn {
+    flex: 1;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    opacity: 0.65;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s ease;
+  }
+  .tab-btn.is-active {
+    background: rgba(128, 128, 128, 0.28);
+    opacity: 1;
+  }
+  body.light-bg .tab-btn.is-active { background: #141517; color: #ffffff; }
   .toggle {
     font-family: inherit;
     font-size: 11px;
@@ -70,108 +97,271 @@
     margin-top: 6px;
   }
   .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .code-panel {
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(128, 128, 128, 0.28);
+    background: rgba(128, 128, 128, 0.08);
+    overflow: hidden;
+  }
+  .code-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 7px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+  }
+  .code-bar[hidden], .code-pre[hidden] { display: none; }
+  .code-pre {
+    margin: 0;
+    padding: 10px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+    color: inherit;
+  }
 </style>
 </head>
 <body>
   <!-- Single reusable polished cheese vector symbol -->
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <linearGradient id="czTop" x1="16" y1="12" x2="54" y2="34" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#FFE436"/>
-        <stop offset="55%" stop-color="#FFD91F"/>
-        <stop offset="100%" stop-color="#FFF05C"/>
-      </linearGradient>
-      <linearGradient id="czFront" x1="10" y1="26" x2="60" y2="60" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#FFD014"/>
-        <stop offset="48%" stop-color="#FFC60A"/>
-        <stop offset="100%" stop-color="#F7B706"/>
-      </linearGradient>
-      <radialGradient id="czHole" cx="35%" cy="32%" r="72%">
-        <stop offset="0%" stop-color="#E58902"/>
-        <stop offset="68%" stop-color="#F7A00A"/>
-        <stop offset="100%" stop-color="#FFBD1A"/>
-      </radialGradient>
-      <radialGradient id="czDimple" cx="45%" cy="40%" r="65%">
-        <stop offset="0%" stop-color="#F0B910"/>
-        <stop offset="100%" stop-color="#FFE130" stop-opacity="0"/>
-      </radialGradient>
+      <!-- Warm luminous top plane -->
+    <!-- Soft matte top plane -->
+    <linearGradient id="cz51Top" x1="16" y1="12" x2="54" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE642"/>
+      <stop offset="100%" stop-color="#FFD826"/>
+    </linearGradient>
+    <!-- Clean soft front face -->
+    <linearGradient id="cz51Front" x1="12" y1="26" x2="60" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD014"/>
+      <stop offset="100%" stop-color="#FFBE0A"/>
+    </linearGradient>
+    <!-- Gentle matte hole shade -->
+    <radialGradient id="cz51Hole" cx="40%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#E88E04"/>
+      <stop offset="100%" stop-color="#FFA912"/>
+    </radialGradient>
       <symbol id="icon-cheese" viewBox="0 0 72 72">
-        <!-- Crisp wedge body matching original proportions -->
-        <path d="M10.2 24.4C15.8 18.8 29.8 11.4 45.2 11.2L46.4 11.6L61.9 35.6L61.8 60.4C56.2 60.2 50.6 59.5 45.6 58.6C44.8 56.2 40.9 55.8 39.8 57.6C29.4 55.8 19.6 53.3 10.2 50.4Z" fill="url(#czFront)"/>
-        <!-- Bright flat top plane -->
-        <path d="M10.6 24.2C16.6 18.6 30.2 11.8 45.4 11.5L54.0 24.6C53.2 25.3 53.6 26.6 55.4 26.8L61.5 35.4C43.2 31.8 26.4 28.1 10.6 24.2Z" fill="url(#czTop)"/>
-        <!-- Subtle crisp edge highlight where top meets front -->
-        <path d="M10.6 24.2L61.5 35.4L61.3 36.6L10.6 25.2Z" fill="#FFF378" opacity="0.48"/>
-        <!-- Soft dimple on top plane -->
-        <ellipse cx="40.8" cy="21.0" rx="5.2" ry="3.4" transform="rotate(6 40.8 21.0)" fill="url(#czDimple)"/>
-        <!-- Shallow notch dimple on upper-left front ridge -->
-        <ellipse cx="24.6" cy="27.4" rx="3.4" ry="2.2" transform="rotate(14 24.6 27.4)" fill="#F3B80C" opacity="0.72"/>
-        <ellipse cx="24.8" cy="28.0" rx="2.4" ry="1.5" transform="rotate(14 24.8 28.0)" fill="#FFCB18" opacity="0.85"/>
-        <!-- Subtle bottom-edge notch shadow -->
-        <ellipse cx="42.6" cy="57.6" rx="2.9" ry="1.6" fill="#DD8202"/>
-        <!-- Hole 1: Large left hole with crisp warm inner rim & specular dot -->
-        <ellipse cx="20.4" cy="38.2" rx="5.6" ry="6.2" transform="rotate(-12 20.4 38.2)" fill="url(#czHole)"/>
-        <ellipse cx="18.0" cy="40.4" rx="1.1" ry="1.5" transform="rotate(-16 18.0 40.4)" fill="#FFF5AA" opacity="0.92"/>
-        <!-- Hole 2: Right-center medium hole -->
-        <ellipse cx="40.1" cy="40.8" rx="3.6" ry="3.2" transform="rotate(10 40.1 40.8)" fill="url(#czHole)"/>
-        <!-- Hole 3: Lower-center small hole -->
-        <ellipse cx="30.6" cy="48.3" rx="3.1" ry="2.9" transform="rotate(6 30.6 48.3)" fill="url(#czHole)"/>
-        <!-- Hole 4: Far-right small hole -->
-        <ellipse cx="52.4" cy="47.4" rx="2.3" ry="2.2" transform="rotate(-4 52.4 47.4)" fill="url(#czHole)"/>
+<!-- Clean soft cheese wedge body -->
+  <path d="M9.5 26C16 18.5 31 11 45.8 10.7C47.3 10.7 48.5 11.4 49.3 12.6L62.2 32.8C62.9 33.9 63.3 35.1 63.3 36.4V56C63.3 58 61.6 59.5 59.6 59.2C42.2 57 25.6 54 11.8 50.3C10.4 49.9 9.5 48.7 9.5 47.3Z" fill="url(#cz51Front)"/>
+
+  <!-- Flat matte top plane (no hard plastic stripe) -->
+  <path d="M10 25.4C16.4 18.3 31.2 11.3 45.6 11C46.9 11 48 11.6 48.7 12.6L61.3 32.6C61.7 33.2 61.4 33.8 60.8 33.7C43.2 30.8 26 28.4 10.8 26.8C9.9 26.7 9.5 26 10 25.4Z" fill="url(#cz51Top)"/>
+
+  <!-- Soft subtle dimple on top -->
+  <ellipse cx="38.5" cy="20.6" rx="5.0" ry="2.9" transform="rotate(8 38.5 20.6)" fill="#F0BC10" opacity="0.5"/>
+
+  <!-- Subtle bottom notch -->
+  <ellipse cx="44" cy="56.4" rx="3.0" ry="1.6" transform="rotate(8 44 56.4)" fill="#E28702"/>
+
+  <!-- 4 clean soft Swiss holes -->
+  <ellipse cx="21.2" cy="39.4" rx="5.8" ry="6.2" transform="rotate(-10 21.2 39.4)" fill="url(#cz51Hole)"/>
+  <ellipse cx="18.7" cy="41.4" rx="1.0" ry="1.4" transform="rotate(-14 18.7 41.4)" fill="#FFF2A8" opacity="0.78"/>
+  <ellipse cx="41.2" cy="42.2" rx="3.9" ry="3.5" transform="rotate(8 41.2 42.2)" fill="url(#cz51Hole)"/>
+  <ellipse cx="31.4" cy="49.1" rx="3.1" ry="2.8" transform="rotate(5 31.4 49.1)" fill="url(#cz51Hole)"/>
+  <ellipse cx="53.4" cy="48.2" rx="2.5" ry="2.4" transform="rotate(-6 53.4 48.2)" fill="url(#cz51Hole)"/>
+      </symbol>
+      <linearGradient id="czFlameOuter" x1="0" y1="18" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#D2382E"/>
+        <stop offset="52%" stop-color="#EE5D3F"/>
+        <stop offset="100%" stop-color="#FA9670"/>
+      </linearGradient>
+      <linearGradient id="czFlameCore" x1="0" y1="18" x2="0" y2="8" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFA62B"/>
+        <stop offset="100%" stop-color="#FFDF66"/>
+      </linearGradient>
+      <!-- Sleek low-profile S-curve flame strip (323x18, original MIT vector) -->
+      <symbol id="icon-streak-flame-strip" viewBox="0 0 323 18">
+        <!-- Left corner: tall curved main flame + small tucked flame -->
+        <path d="M0 18 L0 12 C2.8 8.8 7.5 4.8 14.2 1 C13.0 4.8 14.4 7.6 17.0 10.6 C19.2 13.4 20.6 15.8 21.0 18 Z" fill="url(#czFlameOuter)"/>
+        <path d="M25.0 18 C26.8 14.6 29.8 11.4 32.8 8.2 C35.4 11.4 37.8 14.8 39.2 18 Z" fill="url(#czFlameOuter)" opacity="0.93"/>
+        <path d="M5.5 18 C7.4 14.8 10.0 12.2 12.6 10.4 C14.6 12.8 16.2 15.4 17.0 18 Z" fill="url(#czFlameCore)" opacity="0.9"/>
+        <!-- Right corner: tiny spark + medium S-curve + tall right-edge flame -->
+        <path d="M265.4 18 C266.2 15.4 267.4 13.2 268.2 11.2 C269.6 13.4 270.8 15.8 271.5 18 Z" fill="url(#czFlameOuter)" opacity="0.9"/>
+        <path d="M289.9 18 C290.8 14.2 292.2 10.2 293.0 6.2 C296.8 9.2 300.2 13 302.4 17 L303 18 Z" fill="url(#czFlameOuter)"/>
+        <path d="M298.5 18 C301.5 13.2 305.2 8.8 309.4 5.4 C311.4 3.8 312.6 2 313.2 0.4 C316.8 5 320.2 8.8 322.6 12 L322.6 18 Z" fill="url(#czFlameOuter)"/>
+        <path d="M306 18 C308.4 14.8 311.4 12.2 314.2 10.4 C317 12.8 319.2 15.4 320.4 18 Z" fill="url(#czFlameCore)" opacity="0.92"/>
       </symbol>
     </defs>
   </svg>
 
   <main class="wrap">
     <div class="top">
-      <h1>chzzk-cheese-card</h1>
+      <h1>chzzk-donation-card</h1>
       <div class="controls">
         <button class="toggle" type="button" onclick="document.body.classList.toggle('wide-view')">323 / 420</button>
         <button class="toggle" type="button" onclick="document.body.classList.toggle('light-bg')">배경 흰/검</button>
       </div>
     </div>
 
+    <div class="tabs" role="tablist" aria-label="후원 카드 UI 보기 전환">
+      <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" onclick="setMode('normal', this)">일반 UI</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="setMode('streak', this)">연속 후원</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="setMode('both', this)">같이 보기</button>
+    </div>
+
     <div class="label">dark-violet · #574fa8 (1,000)</div>
     <article class="cz-dono cz-tier-violet">
+      <svg class="cz-dono-flame-strip" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#icon-streak-flame-strip"/></svg>
       <div class="cz-dono-head"><span class="cz-dono-nick">익명의 후원자</span></div>
       <div class="cz-dono-msg">오늘 방송도 재밌게 보고 있어요! 물 한 잔 마시면서 편하게 진행하세요.</div>
-      <div class="cz-dono-pill"><svg class="cz-cheese-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>1,000</div>
+      <div class="cz-dono-foot">
+        <div class="cz-dono-pill"><svg class="cz-cheese-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>1,000</div>
+        <span class="cz-dono-streak">연속후원 2일</span>
+      </div>
     </article>
 
     <div class="label">teal · #2d7b8b · 영상 (5,000)</div>
     <article class="cz-dono cz-tier-teal">
+      <svg class="cz-dono-flame-strip" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#icon-streak-flame-strip"/></svg>
       <div class="cz-dono-head"><span class="cz-dono-nick">달빛고양이</span><span class="cz-dono-tag">영상</span></div>
       <div class="cz-dono-msg">이 영상 같이 봐주세요!</div>
-      <div class="cz-dono-pill"><svg class="cz-cheese-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>5,000</div>
+      <div class="cz-dono-foot">
+        <div class="cz-dono-pill"><svg class="cz-cheese-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>5,000</div>
+        <span class="cz-dono-streak">연속후원 3일</span>
+      </div>
     </article>
 
     <div class="label">green · #23815a · 미션 (10,000)</div>
     <article class="cz-dono cz-tier-green">
+      <svg class="cz-dono-flame-strip" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#icon-streak-flame-strip"/></svg>
       <div class="cz-dono-head"><span class="cz-dono-nick">익명의 후원자</span><span class="cz-dono-tag">미션</span></div>
       <div class="cz-dono-msg">기지개 한 번 크게 켜고 다음 라운드 가기!</div>
-      <div class="cz-dono-pill"><svg class="cz-cheese-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>10,000</div>
+      <div class="cz-dono-foot">
+        <div class="cz-dono-pill"><svg class="cz-cheese-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>10,000</div>
+        <span class="cz-dono-streak">연속후원 5일</span>
+      </div>
     </article>
 
     <div class="label">camel · #d18e3c (50,000)</div>
     <article class="cz-dono cz-tier-camel">
+      <svg class="cz-dono-flame-strip" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#icon-streak-flame-strip"/></svg>
       <div class="cz-dono-head"><span class="cz-dono-nick">새벽산책</span></div>
       <div class="cz-dono-msg">항상 좋은 시간 만들어 주셔서 감사합니다.</div>
-      <div class="cz-dono-pill"><svg class="cz-cheese-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>50,000</div>
+      <div class="cz-dono-foot">
+        <div class="cz-dono-pill"><svg class="cz-cheese-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>50,000</div>
+        <span class="cz-dono-streak">연속후원 7일</span>
+      </div>
     </article>
 
     <div class="label">brick · #c54952 (100,000)</div>
     <article class="cz-dono cz-tier-brick">
+      <svg class="cz-dono-flame-strip" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#icon-streak-flame-strip"/></svg>
       <div class="cz-dono-head"><span class="cz-dono-nick">밤하늘별</span></div>
       <div class="cz-dono-msg">오늘 하이라이트 장면 진짜 최고였어요!</div>
-      <div class="cz-dono-pill"><svg class="cz-cheese-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>100,000</div>
+      <div class="cz-dono-foot">
+        <div class="cz-dono-pill"><svg class="cz-cheese-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>100,000</div>
+        <span class="cz-dono-streak">연속후원 14일</span>
+      </div>
     </article>
 
     <div class="label">neutral · #838383 (500)</div>
     <article class="cz-dono cz-tier-neutral">
+      <svg class="cz-dono-flame-strip" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><use href="#icon-streak-flame-strip"/></svg>
       <div class="cz-dono-head"><span class="cz-dono-nick">익명의 후원자</span></div>
       <div class="cz-dono-msg">소소한 응원 놓고 갑니다!</div>
-      <div class="cz-dono-pill"><svg class="cz-cheese-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>500</div>
+      <div class="cz-dono-foot">
+        <div class="cz-dono-pill"><svg class="cz-cheese-icon" aria-hidden="true"><use href="#icon-cheese"/></svg>500</div>
+        <span class="cz-dono-streak">연속후원 2일</span>
+      </div>
     </article>
+    <div class="code-panel">
+      <div class="code-bar">
+        <span id="codeTitle">HTML 코드 (일반 UI)</span>
+        <div class="controls">
+          <button class="toggle" type="button" id="copyBtn" onclick="copySnippet()" hidden>복사</button>
+          <button class="toggle" type="button" id="codeToggleBtn" onclick="toggleCode()">HTML 보기</button>
+        </div>
+      </div>
+      <pre class="code-pre" id="codePre" hidden><code id="codeContent"></code></pre>
+    </div>
   </main>
+  <script>
+    const SNIPPETS = {
+      normal: `<article class="cz-dono cz-tier-violet">
+  <div class="cz-dono-head">
+    <span class="cz-dono-nick">익명의 후원자</span>
+  </div>
+  <div class="cz-dono-msg">오늘 방송도 재밌게 보고 있어요!</div>
+  <div class="cz-dono-foot">
+    <div class="cz-dono-pill">
+      <img class="cz-cheese-icon" src="./assets/cheese.svg" alt="" />
+      1,000
+    </div>
+  </div>
+</article>`,
+      streak: `<article class="cz-dono cz-tier-violet is-streak">
+  <img class="cz-dono-flame-strip" src="./assets/streak-flame.svg" alt="" />
+  <div class="cz-dono-head">
+    <span class="cz-dono-nick">익명의 후원자</span>
+  </div>
+  <div class="cz-dono-msg">오늘 방송도 재밌게 보고 있어요!</div>
+  <div class="cz-dono-foot">
+    <div class="cz-dono-pill">
+      <img class="cz-cheese-icon" src="./assets/cheese.svg" alt="" />
+      1,000
+    </div>
+    <span class="cz-dono-streak">연속후원 2일</span>
+  </div>
+</article>`
+    };
+    let currentMode = 'normal';
+
+    function renderSnippet() {
+      const label = currentMode === 'streak' ? '연속 후원' : currentMode === 'both' ? '같이 보기 (일반 + 연속)' : '일반 UI';
+      document.getElementById('codeTitle').textContent = `HTML 코드 (${label})`;
+      document.getElementById('codeContent').textContent =
+        currentMode === 'both' ? `${SNIPPETS.normal}\n\n${SNIPPETS.streak}` : SNIPPETS[currentMode];
+    }
+
+    function setMode(mode, btn) {
+      currentMode = mode;
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      document.querySelectorAll('.cz-clone-streak').forEach(el => el.remove());
+      document.querySelectorAll('.cz-dono').forEach(card => {
+        if (mode === 'both') {
+          card.classList.remove('is-streak');
+          const clone = card.cloneNode(true);
+          clone.classList.add('is-streak', 'cz-clone-streak');
+          card.insertAdjacentElement('afterend', clone);
+        } else {
+          card.classList.toggle('is-streak', mode === 'streak');
+        }
+      });
+      renderSnippet();
+    }
+
+    function toggleCode() {
+      const pre = document.getElementById('codePre');
+      const copyBtn = document.getElementById('copyBtn');
+      const toggleBtn = document.getElementById('codeToggleBtn');
+      const willShow = pre.hidden;
+      pre.hidden = !willShow;
+      copyBtn.hidden = !willShow;
+      toggleBtn.textContent = willShow ? '닫기' : 'HTML 보기';
+      if (willShow) renderSnippet();
+    }
+
+    function copySnippet() {
+      const btn = document.getElementById('copyBtn');
+      const text = currentMode === 'both' ? `${SNIPPETS.normal}\n\n${SNIPPETS.streak}` : SNIPPETS[currentMode];
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '복사됨!';
+        setTimeout(() => { btn.textContent = '복사'; }, 1400);
+      });
+    }
+
+    renderSnippet();
+  </script>
 </body>
 </html>

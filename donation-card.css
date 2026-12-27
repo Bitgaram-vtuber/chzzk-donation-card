@@ -1,14 +1,15 @@
-/* chzzk-cheese-card — MIT License */
+/* chzzk-donation-card — MIT License */
 /* Drop-in CSS for CHZZK-style flat donation cards */
 
 :root {
   --cz-font-display: 'PaperlogyDisplay', 'Pretendard Variable', Pretendard, sans-serif;
   --cz-font-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
 
-  --cz-radius: 12px;
-  --cz-pad: 10px 12px 11px;
+  --cz-radius: 8px;
+  --cz-pad: 10px 12px;
   --cz-gap: 4px;
   --cz-text: #ffffff;
+  --cz-streak-color: rgba(255, 255, 255, 0.85);
   --cz-pill-bg: rgba(0, 0, 0, 0.18);
   --cz-tag-bg: rgba(0, 0, 0, 0.22);
 
@@ -22,6 +23,8 @@
 }
 
 .cz-dono {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   background: var(--cz-bg, var(--cz-tier-violet));
   border-radius: var(--cz-radius);
@@ -31,6 +34,11 @@
   gap: var(--cz-gap);
   border: none;
   box-shadow: none;
+}
+
+.cz-dono > *:not(.cz-dono-flame-strip) {
+  position: relative;
+  z-index: 1;
 }
 
 .cz-dono-head {
@@ -72,14 +80,23 @@
   -webkit-font-smoothing: antialiased;
 }
 
+.cz-dono-foot {
+  width: 100%;
+  padding-top: 5px;
+  display: flex;
+  align-items: center;
+  gap: 7px 15px;
+  flex-wrap: wrap;
+}
+
 .cz-dono-pill {
-  margin-top: 3px;
-  align-self: flex-start;
+  flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  border-radius: 999px;
-  padding: 4px 10px 4px 7px;
+  column-gap: 2px;
+  min-height: 25px;
+  border-radius: 13px;
+  padding: 0 9px 0 7px;
   font-family: var(--cz-font-display);
   font-size: 12.5px;
   font-weight: 900;
@@ -90,9 +107,60 @@
   font-variant-numeric: tabular-nums;
 }
 
+.cz-dono-streak {
+  display: none;
+  flex: none;
+  margin-left: auto;
+  font-family: var(--cz-font-body);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 15px;
+  letter-spacing: -0.3px;
+  color: var(--cz-streak-color);
+  white-space: nowrap;
+}
+
+.cz-dono.is-streak .cz-dono-streak {
+  display: inline-block;
+}
+
+/* Single bottom-edge flame strip — scales cleanly across any card width */
+.cz-dono-flame-strip {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 323 / 18;
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cz-dono.is-streak .cz-dono-flame-strip {
+  display: block;
+}
+
+/* Soft warm bottom-corner glow so the flames blend naturally into any tier color */
+.cz-dono.is-streak::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 28px;
+  background:
+    radial-gradient(ellipse 48px 20px at 14px 100%, rgba(242, 92, 58, 0.28), transparent 72%),
+    radial-gradient(ellipse 56px 22px at calc(100% - 16px) 100%, rgba(242, 92, 58, 0.28), transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .cz-cheese-icon {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
   display: block;
 }

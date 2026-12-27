@@ -1,6 +1,6 @@
 # chzzk-donation-card
 
-치지직(CHZZK) 스타일의 **플랫 단색 후원 카드 UI**를 순수 HTML/CSS와 선명한 벡터 치즈 아이콘으로 정리한 **MIT 라이선스** 오픈소스 템플릿입니다.
+치지직(CHZZK) 스타일의 **플랫 단색 후원 카드 UI**를 순수 HTML/CSS와 직접 그린 벡터 아이콘(`치즈 v5.1` · `연속 후원 하단 불꽃`)으로 정리한 **MIT 라이선스** 오픈소스 템플릿입니다.
 
 복잡한 프레임워크나 빌드 도구 없이, 파일 몇 개만으로 **채팅 오버레이 · 방송 위젯 · 웹앱** 어디에든 가볍게 가져다 붙일 수 있어요!
 
@@ -26,7 +26,7 @@
 ## 어떤 과정으로 만들었나요?
 
 ### 1. 컬러 · 여백 · 라운드 기준 맞추기
-실제 치지직 플랫 후원 카드의 공개된 디자인 수치(6단계 티어 색상, `12px` 둥근 모서리, 본문 `13.5px / 19.5px`, 자간 `-0.3px`)를 참고해 `:root` CSS 변수로 정리했습니다. 하드코딩 대신 변수만 바꾸면 원하는 색과 크기로 바로 커스터마이징할 수 있어요.
+실제 치지직 플랫 후원 카드의 레이아웃 수치(6단계 티어 색상, `8px` 모서리, `padding: 10px 12px`, 금액 알약 `min-height: 25px` · `border-radius: 13px`, 치즈 `18×18px`, 본문 `13.5px / 19.5px`, 자간 `-0.3px`)를 참고해 `:root` CSS 변수로 정리했습니다. 하드코딩 대신 변수만 바꾸면 원하는 색과 크기로 바로 커스터마이징할 수 있어요.
 
 ### 2. 무료 웹폰트 실측 비교 (`SIL OFL 1.1`)
 - **기존 치지직 기준:** 닉네임·금액은 **`Sandoll Nemony2`**, 본문은 **`Pretendard Variable`**(`13px / 19px`, 자간 `-0.3px`) 조합을 사용합니다. 다만 **`Sandoll Nemony2`는 돈을 내고 라이선스를 사야 하는 유료 폰트**라서, 누구나 무료로 쓸 수 있는 이 템플릿에는 넣지 않았습니다.
@@ -34,14 +34,22 @@
 - **후원 메시지 본문:** 처음에는 기존 치지직 방식(`13px`대)을 그대로 따라가 보려 했지만, 실제로 띄워 보니 **오히려 기존 치지직의 방식이 가독성 면에서 더 안 좋았습니다.** 그래서 **작은 크기에서도 읽기 편하고 또렷한 `Pretendard Variable 700`**으로 굵기를 올려 조합했습니다.
 - **숫자 폭 정렬:** 금액 자릿수가 흔들리지 않도록 `font-variant-numeric: tabular-nums`를 적용했습니다.
 
-### 3. 치즈 벡터 아이콘 다듬기 (`assets/cheese.svg`)
-작은 `PNG` 아이콘은 확대하면 픽셀이 깨지고, 자동 벡터 변환(VTracer 등)은 구멍이 네모나게 뭉개지거나 계단 현상이 남기 쉽습니다.
-그래서 쐐기 각도와 비율을 최대한 살리면서도 **4개의 치즈 구멍, 윗면·앞면·밑면의 작은 홈, 큰 구멍 안의 반짝임, 3D 그라데이션(`linearGradient` / `radialGradient`)**을 깔끔하게 다시 그려 어떤 해상도에서도 선명하게 보이도록 정리했습니다.
+### 3. 소프트 매트 치즈 벡터 아이콘 (`assets/cheese.svg` · v5.1)
+원본 이미지를 복제·트레이싱하지 않고, 처음부터 베지어 곡선과 부드러운 그라데이션으로 직접 그린 **클린룸 자체 벡터**입니다.
+- 과한 플라스틱 광택 대신 **플랫 후원 카드에 잘 녹아드는 소프트 매트 톤(`#FFE642` / `#FFD014`)**
+- `18×18px` 실제 크기에서도 깨짐 없이 또렷한 **둥근 모서리 · 4개 구멍 · 밑면 홈 · 은은한 반짝임**
 
-### 4. 오픈소스 배포용 구조 정리
-- HTML 안에 같은 `<svg>`를 여러 번 복붙하지 않고, **`<symbol id="icon-cheese">` 한 번 선언 후 `<use>`로 재사용**하도록 줄였습니다.
+### 4. 연속 후원 UI & 하단 불꽃 띠 (`.is-streak`)
+실시간 방송에서 보이는 **연속 후원 카드**를 선택형 클래스(`.is-streak`)로 분리해 넣었습니다.
+- **오른쪽 `연속후원 N일`:** `13px / 15px`, `font-weight: 400`, 자간 `-0.3px`, `margin-left: auto`
+- **하단 S자 불꽃 띠 (`323×18`):** 원본 이미지를 트레이싱하지 않은 자체 벡터로, **카드 폭이 `323px`이든 `420px`이든 양쪽 모서리에 틀어짐 없이 딱 붙는 단일 반응형 스트립**입니다.
+- **모서리 따뜻한 잔광 (`::after`):** `radial-gradient` 번짐으로 불꽃이 스티커처럼 뜨지 않고 어떤 티어 색상 위에도 자연스럽게 녹아듭니다.
+- **3탭 미리보기:** `index.html`에서 **`일반 UI` / `연속 후원` / `같이 보기`** 세 탭을 눌러 6단계 전체 티어를 따로 보거나 나란히 비교할 수 있어요!
+
+### 5. 오픈소스 배포용 구조 정리
+- HTML 안에 같은 `<svg>`를 여러 번 복붙하지 않고, **`<symbol>` 한 번 선언 후 `<use>`로 재사용**하도록 줄였습니다.
 - 개인 테스트 문구나 특정 채널 흔적을 모두 빼고 **중립 예시 문구**로 통일했습니다.
-- 미리보기 화면(`index.html`)에 **`323 / 420` 폭 전환**과 **`배경 흰/검` 전환** 버튼을 넣어, 밝은 화면·어두운 화면·넓은 오버레이 폭에서 어떻게 보이는지 바로 확인할 수 있게 했습니다.
+- **미리보기 편의 기능:** `index.html`에서 **`일반 UI` / `연속 후원` / `같이 보기` 3탭 전환**, **`HTML 보기` + 원클릭 복사**, **`323 / 420` 폭 전환**, **`배경 흰/검` 전환** 버튼을 바로 쓸 수 있습니다.
 
 ---
 
@@ -50,10 +58,11 @@
 ```text
 chzzk-donation-card/
 ├── Donation card.png   # 6단계 티어 미리보기 스크린샷
-├── index.html          # 6단계 티어 전체 미리보기 (폭·배경 전환 포함)
+├── index.html          # 일반 UI / 연속 후원 / 같이 보기 3탭 미리보기 (HTML 보기·폭·배경 전환)
 ├── donation-card.css   # 프로젝트에 바로 복붙해 쓰는 독립 스타일시트
 ├── assets/
-│   └── cheese.svg      # 72×72 벡터 치즈 아이콘 (3D 그라데이션)
+│   ├── cheese.svg        # 72×72 소프트 매트 벡터 치즈 아이콘 (v5.1)
+│   └── streak-flame.svg  # 323×18 연속 후원 하단 불꽃 띠 SVG
 ├── LICENSE             # MIT License
 └── README.md
 ```
@@ -62,7 +71,7 @@ chzzk-donation-card/
 
 ## 빠른 사용법
 
-### 방법 1. `<img>`로 가장 간단하게 붙이기
+### 1. 일반 UI 카드 (`.cz-dono`)
 
 ```html
 <link rel="stylesheet" href="./donation-card.css" />
@@ -73,22 +82,37 @@ chzzk-donation-card/
     <span class="cz-dono-tag">영상</span> <!-- 필요할 때만 추가 -->
   </div>
   <div class="cz-dono-msg">오늘 방송도 재밌게 보고 있어요!</div>
-  <div class="cz-dono-pill">
-    <img class="cz-cheese-icon" src="./assets/cheese.svg" alt="" />
-    1,000
+  <div class="cz-dono-foot">
+    <div class="cz-dono-pill">
+      <img class="cz-cheese-icon" src="./assets/cheese.svg" alt="" />
+      1,000
+    </div>
   </div>
 </article>
 ```
 
-### 방법 2. 인라인 `<symbol>`로 중복 없이 재사용하기
+### 2. 연속 후원 카드 (`.cz-dono.is-streak`)
 
-채팅/후원 카드가 수십 개씩 쌓이는 실시간 오버레이라면 `index.html`처럼 페이지 상단에 `<symbol id="icon-cheese">`를 한 번만 선언하고, 각 카드 안에서는 아래처럼 짧게 불러오면 훨씬 가볍습니다.
+`<article>`에 **`is-streak`** 클래스만 추가하고 하단 불꽃 `<svg>`와 `연속후원 N일` 문구를 함께 넣어 주세요.
 
 ```html
-<svg class="cz-cheese-icon" aria-hidden="true">
-  <use href="#icon-cheese" />
-</svg>
+<article class="cz-dono cz-tier-violet is-streak">
+  <img class="cz-dono-flame-strip" src="./assets/streak-flame.svg" alt="" />
+  <div class="cz-dono-head">
+    <span class="cz-dono-nick">익명의 후원자</span>
+  </div>
+  <div class="cz-dono-msg">오늘 방송도 재밌게 보고 있어요!</div>
+  <div class="cz-dono-foot">
+    <div class="cz-dono-pill">
+      <img class="cz-cheese-icon" src="./assets/cheese.svg" alt="" />
+      1,000
+    </div>
+    <span class="cz-dono-streak">연속후원 2일</span>
+  </div>
+</article>
 ```
+
+> 실시간 오버레이라면 `index.html`처럼 페이지 상단에 `<symbol id="icon-cheese">`와 `<symbol id="icon-streak-flame-strip">`을 한 번만 선언해 `<use>`로 불러오는 방식이 가장 가볍습니다.
 
 ---
 
@@ -113,10 +137,11 @@ chzzk-donation-card/
 
 ```css
 :root {
-  --cz-radius: 12px;              /* 모서리 둥글기 */
-  --cz-pad: 10px 12px 11px;       /* 카드 안쪽 여백 */
-  --cz-gap: 4px;                  /* 닉네임·메시지·금액 간격 */
-  --cz-pill-bg: rgba(0,0,0,0.18); /* 치즈 금액 알약 배경 */
+  --cz-radius: 8px;                    /* 모서리 둥글기 (더 둥글게 원하면 12px) */
+  --cz-pad: 10px 12px;                 /* 카드 안쪽 여백 */
+  --cz-gap: 4px;                       /* 닉네임·메시지·금액 간격 */
+  --cz-streak-color: rgba(255,255,255,0.85); /* 연속후원 문구 색상 */
+  --cz-pill-bg: rgba(0,0,0,0.18);      /* 치즈 금액 알약 배경 */
 }
 ```
 
@@ -133,7 +158,7 @@ chzzk-donation-card/
 
 ## 비공식 안내 (Disclaimer)
 
-본 프로젝트는 **네이버 치지직(CHZZK)의 비공식 UI 참고 구현**이며, 네이버 및 치지직과 제휴·승인·후원 관계가 없습니다. 상표 및 서비스에 대한 권리는 각 권리자에게 있습니다.
+본 도구는 치지직(CHZZK) 및 포그덴(POGDEN)과 공식적으로 관련·제휴되어 있지 않습니다. 네이버, 치지직, CHZZK은 NAVER㈜의 등록상표이며, 상표·로고·배지 이미지의 권리는 해당 원저작자에게 있습니다. 본 도구를 사용하여 발생하는 결과에 대한 책임은 사용자에게 있으며, 소프트웨어는 “있는 그대로(AS IS)” 제공됩니다.
 
 또한 본 저장소에는 실시간 WebSocket 수신기나 백엔드 코드가 포함되어 있지 않으며, 순수 프론트엔드 UI 템플릿으로 제공됩니다.
 
