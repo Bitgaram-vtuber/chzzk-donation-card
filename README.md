@@ -32,7 +32,7 @@
 
 ### 2. 무료 웹폰트 실측 비교 (`SIL OFL 1.1`)
 - **기존 치지직 기준:** 닉네임·금액은 **`Sandoll Nemony2`**, 본문은 **`Pretendard Variable`**(`13px / 19px`, 자간 `-0.3px`) 조합을 사용합니다. 다만 **`Sandoll Nemony2`는 돈을 내고 라이선스를 사야 하는 유료 폰트**라서, 누구나 무료로 쓸 수 있는 이 템플릿에는 넣지 않았습니다.
-- **닉네임 · 금액 숫자:** `Sandoll Nemony2`를 대신해 묵직하고 깔끔한 디스플레이 느낌을 내려면 무료 웹폰트가 필요했고, 후보들을 실제 브라우저에서 나란히 띄워 비교해 **가장 유사한 느낌을 주는 `Paperlogy 9Black`**(`letter-spacing: -0.55px`)을 선택했습니다.
+- **닉네임 · 금액 숫자:** `Sandoll Nemony2`를 대신해 묵직하고 깔끔한 디스플레이 느낌을 내려면 무료 웹폰트가 필요했고, 후보들을 실제 브라우저에서 나란히 띄워 비교해 **가장 유사한 느낌을 주는 `Paperlogy 9Black`**(`letter-spacing: -0.55px`)을 선택했습니다. (`donation-card.css` 안에 `@font-face`로 바로 내장되어 있어요!)
 - **후원 메시지 본문:** 처음에는 기존 치지직 방식(`13px`대)을 그대로 따라가 보려 했지만, 실제로 띄워 보니 **오히려 기존 치지직의 방식이 가독성 면에서 더 안 좋았습니다.** 그래서 **작은 크기에서도 읽기 편하고 또렷한 `Pretendard Variable 700`**으로 굵기를 올려 조합했습니다.
 - **숫자 폭 정렬:** 금액 자릿수가 흔들리지 않도록 `font-variant-numeric: tabular-nums`를 적용했습니다.
 
@@ -45,13 +45,13 @@
 실시간 방송에서 보이는 **연속 후원 카드**를 선택형 클래스(`.is-streak`)로 분리해 넣었습니다.
 - **오른쪽 `연속후원 N일`:** `13px / 15px`, `font-weight: 400`, 자간 `-0.3px`, `margin-left: auto`
 - **하단 S자 불꽃 띠 (`323×18`):** 원본 이미지를 트레이싱하지 않은 자체 벡터로, **카드 폭이 `323px`이든 `420px`이든 양쪽 모서리에 틀어짐 없이 딱 붙는 단일 반응형 스트립**입니다.
-- **모서리 따뜻한 잔광 (`::after`):** `radial-gradient` 번짐으로 불꽃이 스티커처럼 뜨지 않고 어떤 티어 색상 위에도 자연스럽게 녹아듭니다.
+- **레이어 순서:** `잔광(::after, z-index: 0)` → `불꽃 스트립(z-index: 1)` → `텍스트·금액(z-index: 2)`로 정리해, 불꽃이 잔광에 묻히지 않고 선명하게 살아납니다.
 - **3탭 미리보기:** `index.html`에서 **`일반 UI` / `연속 후원` / `같이 보기`** 세 탭을 눌러 6단계 전체 티어를 따로 보거나 나란히 비교할 수 있어요!
 
 ### 5. 오픈소스 배포용 구조 정리
-- HTML 안에 같은 `<svg>`를 여러 번 복붙하지 않고, **`<symbol>` 한 번 선언 후 `<use>`로 재사용**하도록 줄였습니다.
+- HTML 안에 같은 `<svg>`를 여러 번 복붙하지 않고, **`<symbol>` 한 번 선언 후 `<use>`로 재사용**하도록 줄였습니다. 모든 인라인 `<svg>`에 `viewBox`를 직접 넣어 구형 OBS·Safari에서도 비율이 깨지지 않습니다.
 - 개인 테스트 문구나 특정 채널 흔적을 모두 빼고 **중립 예시 문구**로 통일했습니다.
-- **미리보기 편의 기능:** `index.html`에서 **`일반 UI` / `연속 후원` / `같이 보기` 3탭 전환**, **`HTML 보기` + 원클릭 복사**, **`323 / 420` 폭 전환**, **`배경 흰/검` 전환** 버튼을 바로 쓸 수 있습니다.
+- **미리보기 편의 기능:** **`일반 UI` / `연속 후원` / `같이 보기` 3탭**, **`HTML` / `CSS 변수` / `JS 헬퍼` 코드 보기 + 원클릭 복사(`file://` 폴백 지원)**, **`323 / 420` 폭 전환**, **`배경 흰/검` 전환** 버튼을 바로 쓸 수 있습니다.
 
 ---
 
@@ -60,9 +60,9 @@
 ```text
 chzzk-donation-card/
 ├── Donation card.png   # 6단계 티어 미리보기 스크린샷
-├── index.html          # 일반 UI / 연속 후원 / 같이 보기 3탭 미리보기 (HTML 보기·폭·배경 전환)
+├── index.html          # 일반 UI / 연속 후원 / 같이 보기 3탭 미리보기 (HTML·CSS·JS 스니펫 복사)
 ├── standalone.html     # 파일 하나만 더블클릭해도 열리는 단독 실행 버전 (CSS·SVG 내장)
-├── donation-card.css   # 프로젝트에 바로 복붙해 쓰는 독립 스타일시트
+├── donation-card.css   # 프로젝트에 바로 복붙해 쓰는 독립 스타일시트 (@font-face 포함)
 ├── assets/
 │   ├── cheese.svg        # 72×72 소프트 매트 벡터 치즈 아이콘 (v5.1)
 │   └── streak-flame.svg  # 323×18 연속 후원 하단 불꽃 띠 SVG
@@ -74,12 +74,21 @@ chzzk-donation-card/
 
 ## 빠른 사용법
 
-### 1. 일반 UI 카드 (`.cz-dono`)
+### 0. 공통 스타일시트 연결 (`Pretendard Variable` + `donation-card.css`)
 
 ```html
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="stylesheet" href="./donation-card.css" />
+```
 
-<article class="cz-dono cz-tier-violet">
+> `Paperlogy 9Black`은 `donation-card.css` 안의 `@font-face`로 자동 로드됩니다. (오프라인·엄격한 CSP 환경에서는 `@font-face`의 `src`를 로컬 `.woff2` 경로로 바꿔 주세요.)
+
+### 1. 일반 UI 카드 (`.cz-dono`)
+
+클래스(`.cz-tier-violet`)와 `data-tier="violet"` 속성 **둘 다** 지원합니다.
+
+```html
+<article class="cz-dono" data-tier="violet">
   <div class="cz-dono-head">
     <span class="cz-dono-nick">익명의 후원자</span>
     <span class="cz-dono-tag">영상</span> <!-- 필요할 때만 추가 -->
@@ -96,10 +105,10 @@ chzzk-donation-card/
 
 ### 2. 연속 후원 카드 (`.cz-dono.is-streak`)
 
-`<article>`에 **`is-streak`** 클래스만 추가하고 하단 불꽃 `<svg>`와 `연속후원 N일` 문구를 함께 넣어 주세요.
+`<article>`에 **`is-streak`** 클래스만 추가하고 하단 불꽃과 `연속후원 N일` 문구를 함께 넣어 주세요.
 
 ```html
-<article class="cz-dono cz-tier-violet is-streak">
+<article class="cz-dono is-streak" data-tier="violet">
   <img class="cz-dono-flame-strip" src="./assets/streak-flame.svg" alt="" />
   <div class="cz-dono-head">
     <span class="cz-dono-nick">익명의 후원자</span>
@@ -119,16 +128,36 @@ chzzk-donation-card/
 
 ---
 
+## 개발자용 팁 (JavaScript 티어 자동 매핑)
+
+```js
+// 치지직 후원 금액 → 티어명 변환
+function getChzzkTier(payAmount) {
+  const n = Number(payAmount) || 0;
+  if (n >= 100000) return 'brick';
+  if (n >= 50000)  return 'camel';
+  if (n >= 10000)  return 'green';
+  if (n >= 5000)   return 'teal';
+  if (n >= 1000)   return 'violet';
+  return 'neutral';
+}
+
+// React / Vue / Vanilla JS 어디서든 편하게
+// card.dataset.tier = getChzzkTier(extras.payAmount);
+```
+
+---
+
 ## 색상 티어 한눈에 보기
 
-| 클래스 | 색상 코드 | 예시 용도 |
+| 클래스 / `data-tier` | 색상 코드 | 예시 용도 |
 | --- | --- | --- |
-| `.cz-tier-neutral` | `#838383` | 500 치즈 미만 / 기본 |
-| `.cz-tier-violet` | `#574fa8` | 1,000 치즈 |
-| `.cz-tier-teal` | `#2d7b8b` | 5,000 치즈 / 영상 후원 |
-| `.cz-tier-green` | `#23815a` | 10,000 치즈 / 미션 후원 |
-| `.cz-tier-camel` | `#d18e3c` | 50,000 치즈 |
-| `.cz-tier-brick` | `#c54952` | 100,000 치즈 이상 |
+| `.cz-tier-neutral` / `neutral` | `#838383` | 500 치즈 미만 / 기본 |
+| `.cz-tier-violet` / `violet` | `#574fa8` | 1,000 치즈 |
+| `.cz-tier-teal` / `teal` | `#2d7b8b` | 5,000 치즈 / 영상 후원 |
+| `.cz-tier-green` / `green` | `#23815a` | 10,000 치즈 / 미션 후원 |
+| `.cz-tier-camel` / `camel` | `#d18e3c` | 50,000 치즈 |
+| `.cz-tier-brick` / `brick` | `#c54952` | 100,000 치즈 이상 |
 
 > **가독성 참고:** `camel (#d18e3c)`와 `neutral (#838383)` 배경 위 흰 글씨는 플랫폼 기본 톤을 따른 값이며, WCAG 권장 명암 대비(`4.5:1`)보다 낮습니다. 작은 화면이나 접근성이 중요한 환경에서는 배경을 조금 더 어둡게 조정해 사용하시는 것을 권장해요.
 
@@ -140,11 +169,13 @@ chzzk-donation-card/
 
 ```css
 :root {
-  --cz-radius: 8px;                    /* 모서리 둥글기 (더 둥글게 원하면 12px) */
-  --cz-pad: 10px 12px;                 /* 카드 안쪽 여백 */
-  --cz-gap: 4px;                       /* 닉네임·메시지·금액 간격 */
+  --cz-radius: 8px;                          /* 모서리 둥글기 (더 둥글게 원하면 12px) */
+  --cz-pad: 10px 12px;                       /* 카드 안쪽 여백 */
+  --cz-gap: 4px;                             /* 닉네임·메시지·금액 간격 */
   --cz-streak-color: rgba(255,255,255,0.85); /* 연속후원 문구 색상 */
-  --cz-pill-bg: rgba(0,0,0,0.18);      /* 치즈 금액 알약 배경 */
+  --cz-pill-bg: rgba(0,0,0,0.18);            /* 치즈 금액 알약 배경 */
+  --cz-pill-radius: 13px;                    /* 금액 알약 둥글기 */
+  --cz-cheese-size: 18px;                    /* 치즈 아이콘 크기 */
 }
 ```
 
@@ -152,7 +183,7 @@ chzzk-donation-card/
 
 ## 폰트 안내
 
-미리보기 페이지는 아래 무료 웹폰트를 CDN에서 불러옵니다. 인터넷이 제한되거나 CSP가 엄격한 환경(일부 OBS 브라우저 소스 등)에서는 폰트 파일을 직접 내려받아 로컬 경로로 연결해 주세요.
+아래 무료 웹폰트를 CDN에서 불러옵니다. 인터넷이 제한되거나 CSP가 엄격한 환경(일부 OBS 브라우저 소스 등)에서는 폰트 파일을 직접 내려받아 로컬 경로로 연결해 주세요.
 
 - **Pretendard Variable** — SIL OFL 1.1 (`cdn.jsdelivr.net`)
 - **Paperlogy 9Black** — SIL OFL 1.1 (`cdn.jsdelivr.net` / 눈누)
@@ -161,7 +192,7 @@ chzzk-donation-card/
 
 ## 비공식 안내 (Disclaimer)
 
-본 도구는 치지직(CHZZK)과 공식적으로 관련·제휴되어 있지 않습니다. 네이버, 치지직, CHZZK은 NAVER㈜의 등록상표이며, 상표·로고·배지 이미지의 권리는 해당 원저작자에게 있습니다. 본 도구를 사용하여 발생하는 결과에 대한 책임은 사용자에게 있으며, 소프트웨어는 “있는 그대로(AS IS)” 제공됩니다.
+본 도구는 치지직(CHZZK) 및 포그덴(POGDEN)과 공식적으로 관련·제휴되어 있지 않습니다. 네이버, 치지직, CHZZK은 NAVER㈜의 등록상표이며, 상표·로고·배지 이미지의 권리는 해당 원저작자에게 있습니다. 본 도구를 사용하여 발생하는 결과에 대한 책임은 사용자에게 있으며, 소프트웨어는 “있는 그대로(AS IS)” 제공됩니다.
 
 또한 본 저장소에는 실시간 WebSocket 수신기나 백엔드 코드가 포함되어 있지 않으며, 순수 프론트엔드 UI 템플릿으로 제공됩니다.
 
@@ -179,6 +210,15 @@ chzzk-donation-card/
 
 <details>
 <summary>업데이트 내역 (눌러서 보기)</summary>
+
+### v1.1.1 (2026-12-28)
+**버그 수정 · 개발자 편의성 개선**
+- **`PaperlogyDisplay` `@font-face`를 `donation-card.css`로 이동:** 이제 `donation-card.css`만 연결해도 디스플레이 폰트가 정상 로드됩니다.
+- **`README.md` 빠른 사용법에 `Pretendard Variable` `<link>` 추가:** 복붙 시 스크린샷과 다른 기본 폰트로 표시되던 문제 해결
+- **인라인 `<svg>` `viewBox` 명시:** `index.html`·`standalone.html`의 치즈(`0 0 72 72`)·불꽃(`0 0 323 18`) `<svg>`에 `viewBox`를 직접 넣어 구형 OBS·Safari 비율 깨짐 방지
+- **`file://` 환경 클립보드 복사 폴백 추가:** `standalone.html`을 로컬에서 더블클릭해 열어도 복사 버튼이 정상 동작 (`execCommand('copy')` + 실패 안내)
+- **불꽃 ↔ 잔광 `z-index` 정리:** 잔광(`0`) → 불꽃(`1`) → 콘텐츠(`2`) 순서로 불꽃이 더 선명하게 보이도록 개선 (`object-fit: contain; object-position: bottom;` 추가)
+- **개발자 기능 추가:** `data-tier="*"` 속성 선택자 지원, `--cz-pill-radius` / `--cz-cheese-size` CSS 변수 추가, `getChzzkTier(payAmount)` JS 헬퍼 스니펫, `코드 보기` 패널에 **`HTML` / `CSS 변수` / `JS 헬퍼`** 전환 탭 추가, `같이 보기` 탭에 `일반 UI` / `연속 후원` 캡션 표시
 
 ### v1.1.0 (2026-12-28)
 **연속 후원 UI · 디자인 정밀 보정**

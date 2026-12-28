@@ -1,6 +1,14 @@
 /* chzzk-donation-card — MIT License */
 /* Drop-in CSS for CHZZK-style flat donation cards */
 
+/* Note: In strict CSP or offline OBS environments, replace this CDN URL with a local .woff2 file. */
+@font-face {
+  font-family: 'PaperlogyDisplay';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');
+  font-weight: 900;
+  font-display: swap;
+}
+
 :root {
   --cz-font-display: 'PaperlogyDisplay', 'Pretendard Variable', Pretendard, sans-serif;
   --cz-font-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
@@ -11,7 +19,9 @@
   --cz-text: #ffffff;
   --cz-streak-color: rgba(255, 255, 255, 0.85);
   --cz-pill-bg: rgba(0, 0, 0, 0.18);
+  --cz-pill-radius: 13px;
   --cz-tag-bg: rgba(0, 0, 0, 0.22);
+  --cz-cheese-size: 18px;
 
   /* Official-inspired flat tier palette */
   --cz-tier-neutral: #838383;
@@ -36,9 +46,10 @@
   box-shadow: none;
 }
 
+/* Layering: warm glow (0) -> flame strip (1) -> card content (2) */
 .cz-dono > *:not(.cz-dono-flame-strip) {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .cz-dono-head {
@@ -95,7 +106,7 @@
   align-items: center;
   column-gap: 2px;
   min-height: 25px;
-  border-radius: 13px;
+  border-radius: var(--cz-pill-radius);
   padding: 0 9px 0 7px;
   font-family: var(--cz-font-display);
   font-size: 12.5px;
@@ -134,16 +145,18 @@
   width: 100%;
   height: auto;
   aspect-ratio: 323 / 18;
+  object-fit: contain;
+  object-position: bottom;
   opacity: 0.9;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .cz-dono.is-streak .cz-dono-flame-strip {
   display: block;
 }
 
-/* Soft warm bottom-corner glow so the flames blend naturally into any tier color */
+/* Soft warm bottom-corner glow under the flames */
 .cz-dono.is-streak::after {
   content: '';
   position: absolute;
@@ -159,16 +172,16 @@
 }
 
 .cz-cheese-icon {
-  width: 18px;
-  height: 18px;
+  width: var(--cz-cheese-size);
+  height: var(--cz-cheese-size);
   flex-shrink: 0;
   display: block;
 }
 
-/* Tier modifiers */
-.cz-tier-neutral { --cz-bg: var(--cz-tier-neutral); }
-.cz-tier-violet  { --cz-bg: var(--cz-tier-violet); }
-.cz-tier-teal    { --cz-bg: var(--cz-tier-teal); }
-.cz-tier-green   { --cz-bg: var(--cz-tier-green); }
-.cz-tier-camel   { --cz-bg: var(--cz-tier-camel); }
-.cz-tier-brick   { --cz-bg: var(--cz-tier-brick); }
+/* Tier modifiers — supports both class (.cz-tier-*) and attribute ([data-tier="*"]) */
+.cz-tier-neutral, .cz-dono[data-tier="neutral"] { --cz-bg: var(--cz-tier-neutral); }
+.cz-tier-violet,  .cz-dono[data-tier="violet"]  { --cz-bg: var(--cz-tier-violet); }
+.cz-tier-teal,    .cz-dono[data-tier="teal"]    { --cz-bg: var(--cz-tier-teal); }
+.cz-tier-green,   .cz-dono[data-tier="green"]   { --cz-bg: var(--cz-tier-green); }
+.cz-tier-camel,   .cz-dono[data-tier="camel"]   { --cz-bg: var(--cz-tier-camel); }
+.cz-tier-brick,   .cz-dono[data-tier="brick"]   { --cz-bg: var(--cz-tier-brick); }
