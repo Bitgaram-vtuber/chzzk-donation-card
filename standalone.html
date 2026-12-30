@@ -12,14 +12,16 @@
 /* Note: In strict CSP or offline OBS environments, replace this CDN URL with a local .woff2 file. */
 @font-face {
   font-family: 'PaperlogyDisplay';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');
-  font-weight: 900;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+  font-weight: 800;
   font-display: swap;
 }
 
 :root {
   --cz-font-display: 'PaperlogyDisplay', 'Pretendard Variable', Pretendard, sans-serif;
   --cz-font-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+  /* 금액 알약 숫자 폰트 (PC 웹처럼 디스플레이 폰트를 쓰고 싶으면 var(--cz-font-display)로 변경) */
+  --cz-font-amount: var(--cz-font-body);
 
   --cz-radius: 8px;
   --cz-pad: 10px 12px;
@@ -38,6 +40,11 @@
   --cz-tier-green: #23815a;
   --cz-tier-camel: #d18e3c;
   --cz-tier-brick: #c54952;
+}
+
+.cz-dono,
+.cz-dono * {
+  box-sizing: border-box;
 }
 
 .cz-dono {
@@ -70,7 +77,7 @@
 .cz-dono-nick {
   font-family: var(--cz-font-display);
   font-size: 13.5px;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.18;
   letter-spacing: -0.55px;
   color: var(--cz-text);
@@ -116,9 +123,9 @@
   min-height: 25px;
   border-radius: var(--cz-pill-radius);
   padding: 0 9px 0 7px;
-  font-family: var(--cz-font-display);
+  font-family: var(--cz-font-amount);
   font-size: 12.5px;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1;
   letter-spacing: 0;
   color: var(--cz-text);
@@ -193,7 +200,6 @@
 .cz-tier-green,   .cz-dono[data-tier="green"]   { --cz-bg: var(--cz-tier-green); }
 .cz-tier-camel,   .cz-dono[data-tier="camel"]   { --cz-bg: var(--cz-tier-camel); }
 .cz-tier-brick,   .cz-dono[data-tier="brick"]   { --cz-bg: var(--cz-tier-brick); }
-
 </style>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -254,7 +260,7 @@
   h1 {
     font-family: var(--cz-font-display);
     font-size: 14px;
-    font-weight: 900;
+    font-weight: 800;
     letter-spacing: -0.4px;
   }
   .controls { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -396,15 +402,15 @@
     <div class="top">
       <h1>chzzk-donation-card</h1>
       <div class="controls">
-        <button class="toggle" type="button" onclick="document.body.classList.toggle('wide-view')">323 / 420</button>
-        <button class="toggle" type="button" onclick="document.body.classList.toggle('light-bg')">배경 흰/검</button>
+        <button class="toggle" type="button" id="widthToggleBtn" aria-pressed="false">323 / 420</button>
+        <button class="toggle" type="button" id="themeToggleBtn" aria-pressed="false">배경 흰/검</button>
       </div>
     </div>
 
     <div class="tabs" role="tablist" aria-label="후원 카드 UI 보기 전환">
-      <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" onclick="setMode('normal', this)">일반 UI</button>
-      <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="setMode('streak', this)">연속 후원</button>
-      <button class="tab-btn" type="button" role="tab" aria-selected="false" onclick="setMode('both', this)">같이 보기</button>
+      <button class="tab-btn is-active" type="button" role="tab" aria-selected="true" data-mode="normal">일반 UI</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-mode="streak">연속 후원</button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-mode="both">같이 보기</button>
     </div>
 
     <div class="label">dark-violet · #574fa8 (1,000)</div>
@@ -477,14 +483,14 @@
       <div class="code-bar">
         <span id="codeTitle">코드 스니펫 (일반 UI)</span>
         <div class="controls">
-          <button class="toggle" type="button" id="copyBtn" onclick="copySnippet()" hidden>복사</button>
-          <button class="toggle" type="button" id="codeToggleBtn" onclick="toggleCode()">코드 보기</button>
+          <button class="toggle" type="button" id="copyBtn" hidden>복사</button>
+          <button class="toggle" type="button" id="codeToggleBtn" aria-expanded="false">코드 보기</button>
         </div>
       </div>
       <div class="code-subtabs" id="codeSubtabs" hidden>
-        <button class="toggle is-active" type="button" onclick="setCodeKind('html', this)">HTML</button>
-        <button class="toggle" type="button" onclick="setCodeKind('css', this)">CSS 변수</button>
-        <button class="toggle" type="button" onclick="setCodeKind('js', this)">JS 헬퍼</button>
+        <button class="toggle is-active" type="button" data-code-kind="html">HTML</button>
+        <button class="toggle" type="button" data-code-kind="css">CSS 변수</button>
+        <button class="toggle" type="button" data-code-kind="js">JS 헬퍼</button>
       </div>
       <pre class="code-pre" id="codePre" hidden><code id="codeContent"></code></pre>
     </div>
@@ -535,6 +541,7 @@
   --cz-pill-radius: 13px;
   --cz-tag-bg: rgba(0, 0, 0, 0.22);
   --cz-cheese-size: 18px;
+  --cz-font-amount: var(--cz-font-body);    /* 금액 알약 숫자 폰트 — 디스플레이로 쓰려면 var(--cz-font-display) */
 }`;
 
     const JS_HELPER_SNIPPET = `// 금액에 맞는 치지직 티어명 반환 (data-tier 또는 .cz-tier-{name}에 사용)
@@ -636,6 +643,7 @@ function getChzzkTier(payAmount) {
       pre.hidden = !willShow;
       copyBtn.hidden = !willShow;
       subtabs.hidden = !willShow;
+      toggleBtn.setAttribute('aria-expanded', String(willShow));
       toggleBtn.textContent = willShow ? '닫기' : '코드 보기';
       if (willShow) renderSnippet();
     }
@@ -647,10 +655,14 @@ function getChzzkTier(payAmount) {
       ta.style.position = 'fixed';
       ta.style.opacity = '0';
       document.body.appendChild(ta);
-      ta.select();
-      const ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-      return ok;
+      try {
+        ta.select();
+        return document.execCommand('copy');
+      } catch {
+        return false;
+      } finally {
+        ta.remove();
+      }
     }
 
     function copySnippet() {
@@ -666,6 +678,26 @@ function getChzzkTier(payAmount) {
         finish(fallbackCopy(text));
       }
     }
+
+    const widthToggleBtn = document.getElementById('widthToggleBtn');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    widthToggleBtn.addEventListener('click', () => {
+      const active = document.body.classList.toggle('wide-view');
+      widthToggleBtn.setAttribute('aria-pressed', String(active));
+    });
+    themeToggleBtn.addEventListener('click', () => {
+      const active = document.body.classList.toggle('light-bg');
+      themeToggleBtn.setAttribute('aria-pressed', String(active));
+    });
+
+    document.querySelectorAll('.tab-btn[data-mode]').forEach(btn => {
+      btn.addEventListener('click', () => setMode(btn.dataset.mode, btn));
+    });
+    document.querySelectorAll('#codeSubtabs [data-code-kind]').forEach(btn => {
+      btn.addEventListener('click', () => setCodeKind(btn.dataset.codeKind, btn));
+    });
+    document.getElementById('codeToggleBtn').addEventListener('click', toggleCode);
+    document.getElementById('copyBtn').addEventListener('click', copySnippet);
 
     renderSnippet();
   </script>

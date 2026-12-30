@@ -4,14 +4,16 @@
 /* Note: In strict CSP or offline OBS environments, replace this CDN URL with a local .woff2 file. */
 @font-face {
   font-family: 'PaperlogyDisplay';
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');
-  font-weight: 900;
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+  font-weight: 800;
   font-display: swap;
 }
 
 :root {
   --cz-font-display: 'PaperlogyDisplay', 'Pretendard Variable', Pretendard, sans-serif;
   --cz-font-body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+  /* 금액 알약 숫자 폰트 (PC 웹처럼 디스플레이 폰트를 쓰고 싶으면 var(--cz-font-display)로 변경) */
+  --cz-font-amount: var(--cz-font-body);
 
   --cz-radius: 8px;
   --cz-pad: 10px 12px;
@@ -30,6 +32,11 @@
   --cz-tier-green: #23815a;
   --cz-tier-camel: #d18e3c;
   --cz-tier-brick: #c54952;
+}
+
+.cz-dono,
+.cz-dono * {
+  box-sizing: border-box;
 }
 
 .cz-dono {
@@ -62,7 +69,7 @@
 .cz-dono-nick {
   font-family: var(--cz-font-display);
   font-size: 13.5px;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1.18;
   letter-spacing: -0.55px;
   color: var(--cz-text);
@@ -108,9 +115,9 @@
   min-height: 25px;
   border-radius: var(--cz-pill-radius);
   padding: 0 9px 0 7px;
-  font-family: var(--cz-font-display);
+  font-family: var(--cz-font-amount);
   font-size: 12.5px;
-  font-weight: 900;
+  font-weight: 800;
   line-height: 1;
   letter-spacing: 0;
   color: var(--cz-text);

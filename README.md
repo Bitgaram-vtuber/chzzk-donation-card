@@ -32,8 +32,10 @@
 
 ### 2. 무료 웹폰트 실측 비교 (`SIL OFL 1.1`)
 - **기존 치지직 기준:** 닉네임·금액은 **`Sandoll Nemony2`**, 본문은 **`Pretendard Variable`**(`13px / 19px`, 자간 `-0.3px`) 조합을 사용합니다. 다만 **`Sandoll Nemony2`는 돈을 내고 라이선스를 사야 하는 유료 폰트**라서, 누구나 무료로 쓸 수 있는 이 템플릿에는 넣지 않았습니다.
-- **닉네임 · 금액 숫자:** `Sandoll Nemony2`를 대신해 묵직하고 깔끔한 디스플레이 느낌을 내려면 무료 웹폰트가 필요했고, 후보들을 실제 브라우저에서 나란히 띄워 비교해 **가장 유사한 느낌을 주는 `Paperlogy 9Black`**(`letter-spacing: -0.55px`)을 선택했습니다. (`donation-card.css` 안에 `@font-face`로 바로 내장되어 있어요!)
+- **닉네임:** `Sandoll Nemony2`를 대신해 묵직하고 깔끔한 디스플레이 느낌을 내려면 무료 웹폰트가 필요했고, 후보들을 실제 브라우저에서 나란히 띄워 비교해 **가장 유사한 느낌을 주는 `Paperlogy 8ExtraBold`**(`PaperlogyDisplay`, `font-weight: 800`, `letter-spacing: -0.55px`, `-webkit-font-smoothing: antialiased`)를 선택했습니다. 이전 `9Black`은 작은 크기에서 획이 뭉쳐 보여 한 단계 가벼운 `8ExtraBold`로 맞췄어요. (`donation-card.css` 안에 `@font-face`로 바로 내장되어 있어요!)
+- **금액 알약 숫자 (`.cz-dono-pill`):** `12.5px` 작은 알약에서도 `0`·`8`·`6`의 구멍과 쉼표(`,`)가 또렷하게 읽히도록 **`Pretendard Variable 800` + `font-variant-numeric: tabular-nums`**를 씁니다. 모바일 공식 치지직 화면 캡처와도 결이 맞고, 폰트는 `--cz-font-amount` 변수 하나로 바꿀 수 있어요.
 - **후원 메시지 본문:** 처음에는 기존 치지직 방식(`13px`대)을 그대로 따라가 보려 했지만, 실제로 띄워 보니 **오히려 기존 치지직의 방식이 가독성 면에서 더 안 좋았습니다.** 그래서 **작은 크기에서도 읽기 편하고 또렷한 `Pretendard Variable 700`**으로 굵기를 올려 조합했습니다.
+- **연속후원 `N일`:** `Pretendard Variable 400`을 유지했습니다.
 - **숫자 폭 정렬:** 금액 자릿수가 흔들리지 않도록 `font-variant-numeric: tabular-nums`를 적용했습니다.
 
 ### 3. 소프트 매트 치즈 벡터 아이콘 (`assets/cheese.svg` · v5.1)
@@ -81,7 +83,7 @@ chzzk-donation-card/
 <link rel="stylesheet" href="./donation-card.css" />
 ```
 
-> `Paperlogy 9Black`은 `donation-card.css` 안의 `@font-face`로 자동 로드됩니다. (오프라인·엄격한 CSP 환경에서는 `@font-face`의 `src`를 로컬 `.woff2` 경로로 바꿔 주세요.)
+> `Paperlogy 8ExtraBold`은 `donation-card.css` 안의 `@font-face`로 자동 로드됩니다. (오프라인·엄격한 CSP 환경에서는 `@font-face`의 `src`를 로컬 `.woff2` 경로로 바꿔 주세요.)
 
 ### 1. 일반 UI 카드 (`.cz-dono`)
 
@@ -150,16 +152,16 @@ function getChzzkTier(payAmount) {
 
 ## 색상 티어 한눈에 보기
 
-| 클래스 / `data-tier` | 색상 코드 | 예시 용도 |
-| --- | --- | --- |
-| `.cz-tier-neutral` / `neutral` | `#838383` | 500 치즈 미만 / 기본 |
-| `.cz-tier-violet` / `violet` | `#574fa8` | 1,000 치즈 |
-| `.cz-tier-teal` / `teal` | `#2d7b8b` | 5,000 치즈 / 영상 후원 |
-| `.cz-tier-green` / `green` | `#23815a` | 10,000 치즈 / 미션 후원 |
-| `.cz-tier-camel` / `camel` | `#d18e3c` | 50,000 치즈 |
-| `.cz-tier-brick` / `brick` | `#c54952` | 100,000 치즈 이상 |
+| 클래스 / `data-tier` | 색상 코드 | 흰 글씨 대비 (WCAG) | 예시 용도 |
+| --- | --- | --- | --- |
+| `.cz-tier-neutral` / `neutral` | `#838383` | `3.79:1` (큰 글씨 AA) | 500 치즈 미만 / 기본 |
+| `.cz-tier-violet` / `violet` | `#574fa8` | `6.80:1` (AA 통과) | 1,000 치즈 |
+| `.cz-tier-teal` / `teal` | `#2d7b8b` | `4.86:1` (AA 통과) | 5,000 치즈 / 영상 후원 |
+| `.cz-tier-green` / `green` | `#23815a` | `4.82:1` (AA 통과) | 10,000 치즈 / 미션 후원 |
+| `.cz-tier-camel` / `camel` | `#d18e3c` | `2.75:1` (AA 미달) | 50,000 치즈 |
+| `.cz-tier-brick` / `brick` | `#c54952` | `4.72:1` (AA 통과) | 100,000 치즈 이상 |
 
-> **가독성 참고:** `camel (#d18e3c)`와 `neutral (#838383)` 배경 위 흰 글씨는 플랫폼 기본 톤을 따른 값이며, WCAG 권장 명암 대비(`4.5:1`)보다 낮습니다. 작은 화면이나 접근성이 중요한 환경에서는 배경을 조금 더 어둡게 조정해 사용하시는 것을 권장해요.
+> **가독성 참고:** `camel (#d18e3c · 2.75:1)`과 `neutral (#838383 · 3.79:1)` 배경 위 흰 글씨는 플랫폼 기본 톤을 따른 값이며, WCAG 일반 본문 권장 명암 대비(`4.5:1`)보다 낮습니다. 작은 화면이나 접근성이 중요한 환경에서는 배경을 조금 더 어둡게 조정해 사용하시는 것을 권장해요.
 
 ---
 
@@ -176,8 +178,11 @@ function getChzzkTier(payAmount) {
   --cz-pill-bg: rgba(0,0,0,0.18);            /* 치즈 금액 알약 배경 */
   --cz-pill-radius: 13px;                    /* 금액 알약 둥글기 */
   --cz-cheese-size: 18px;                    /* 치즈 아이콘 크기 */
+  --cz-font-amount: var(--cz-font-body);     /* 금액 알약 숫자 폰트 (Pretendard Variable 800 + tabular-nums) */
 }
 ```
+
+> **옵션 팁:** PC 웹처럼 금액 숫자도 디스플레이 폰트로 쓰고 싶다면 `:root`에 `--cz-font-amount: var(--cz-font-display);` 한 줄만 바꾸거나, `.cz-dono-pill { font-family: var(--cz-font-display); }`를 추가하면 됩니다.
 
 ---
 
@@ -185,8 +190,8 @@ function getChzzkTier(payAmount) {
 
 아래 무료 웹폰트를 CDN에서 불러옵니다. 인터넷이 제한되거나 CSP가 엄격한 환경(일부 OBS 브라우저 소스 등)에서는 폰트 파일을 직접 내려받아 로컬 경로로 연결해 주세요.
 
-- **Pretendard Variable** — SIL OFL 1.1 (`cdn.jsdelivr.net`)
-- **Paperlogy 9Black** — SIL OFL 1.1 (`cdn.jsdelivr.net` / 눈누)
+- **Pretendard Variable** — SIL OFL 1.1 (`cdn.jsdelivr.net`) — 후원 본문 `700` · 금액 알약 숫자 `800` (`tabular-nums`) · 연속후원 `400`
+- **Paperlogy 8ExtraBold** — SIL OFL 1.1 (`cdn.jsdelivr.net` / 눈누) — 닉네임 `PaperlogyDisplay` (`font-weight: 800`)
 
 ---
 
@@ -204,12 +209,28 @@ function getChzzkTier(payAmount) {
 - **지켜 주실 것:** 코드나 배포본에 **저작권 표시와 `LICENSE` 문구**만 남겨 주세요
 - **보증 안내:** 본 템플릿은 현 상태 그대로(“AS IS”) 제공되며, 사용 중 발생한 문제에 대한 법적 보증이나 책임은 지지 않습니다
 
-> 포함된 외부 웹폰트(`Pretendard Variable`, `Paperlogy 9Black`)는 각 제작자의 **SIL OFL 1.1** 라이선스를 따릅니다.
+> 포함된 외부 웹폰트(`Pretendard Variable`, `Paperlogy 8ExtraBold`)는 각 제작자의 **SIL OFL 1.1** 라이선스를 따릅니다.
 >
 > 의무는 아니지만, 이 템플릿이 도움이 되셨다면 저장소에 **별(★)**을 눌러 주시거나 이슈/댓글로 가볍게 감사 인사 한마디 남겨 주시면 큰 힘이 됩니다!
 
 <details>
 <summary>업데이트 내역 (눌러서 보기)</summary>
+
+### v1.1.3 (2026-12-30)
+**폰트 조합 정밀 조정 — 닉네임 `Paperlogy 8ExtraBold` · 금액 숫자 `Pretendard Variable 800`**
+- **닉네임 (`PaperlogyDisplay`): `Paperlogy 9Black` → `Paperlogy 8ExtraBold` (`font-weight: 800`)** — 작은 `13.5px` 크기에서 `9Black`이 뭉쳐 보이던 획을 한 단계 가볍게 조정 (`-webkit-font-smoothing: antialiased` 유지)
+- **금액 알약 (`.cz-dono-pill`): `Pretendard Variable 800` + `font-variant-numeric: tabular-nums`** — `12.5px` 알약에서 `0`·`8`·`6` 구멍과 쉼표 가독성 개선, 모바일 공식 치지직 화면과 결을 맞춤
+- **금액 폰트 전환용 CSS 변수 `--cz-font-amount` 추가** (기본 `var(--cz-font-body)`) — `var(--cz-font-display)`로 바꾸면 PC 웹처럼 금액 숫자도 디스플레이 폰트로 표시
+- **후원 본문 `Pretendard Variable 700` · 연속후원 `N일` `Pretendard Variable 400` 유지**
+- **모든 파일 동기화:** `donation-card.css` · `index.html` · `standalone.html`(인라인 CSS · 코드 스니펫) 일괄 반영, 데모 헤더 제목(`h1`) 굵기도 `font-weight: 800`으로 통일
+- **README 폰트 안내 갱신:** 닉네임 · 금액 숫자 · 본문 · 연속후원의 실제 적용 폰트와 옵션 팁 1줄 추가
+
+### v1.1.2 (2026-12-28)
+**외부 프로젝트 안전성 · 접근성 · CSP 개선**
+- **`donation-card.css`에 `.cz-dono, .cz-dono * { box-sizing: border-box; }` 추가:** 전역 리셋이 없는 외부 프로젝트에 붙여도 카드가 가로로 `24px` 삐져나오지 않도록 수정
+- **`fallbackCopy()`에 `try / catch / finally` 적용:** 엄격한 인앱 브라우저·iframe에서 `execCommand('copy')` 예외 발생 시에도 임시 `<textarea>`가 반드시 제거되고 실패 문구가 정상 표시되도록 보강
+- **인라인 `onclick` 전면 제거 (`0개`):** 모든 버튼 이벤트를 `addEventListener`로 옮기고 `aria-pressed` / `aria-expanded` 상태 속성을 추가해 CSP 호환성과 접근성을 개선
+- **`README.md` 색상표에 WCAG 명암비 실측 수치 공개:** `violet 6.80:1`, `teal 4.86:1`, `green 4.82:1`, `brick 4.72:1`, `neutral 3.79:1`, `camel 2.75:1`
 
 ### v1.1.1 (2026-12-28)
 **버그 수정 · 개발자 편의성 개선**
